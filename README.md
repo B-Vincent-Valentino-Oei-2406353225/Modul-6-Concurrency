@@ -44,3 +44,7 @@ Dalam tahap ini, dimana kita menambahkan kondisi untuk sleep sebelum mengembalik
 # Commit 5 Reflection Notes
 
 Dalam tahap ini, kita mengubah web server menjadi multi threaded dengan menggunakan thread pool. ThreadPool bekerja dengan menginisialisasi beberapa worker thread saat pool dibuat. Kemudian kita buat sebuah channel untuk mengirimkan pekerjaan (request) ke worker thread. Ketika ada request yang masuk, kita mengirimkan pekerjaan tersebut ke channel, dan setiap worker thread akan melakukan loop untuk mengambil pekerjaan dari channel dan memprosesnya. Dengan cara ini, kita dapat menangani multiple request secara bersamaan, karena setiap request akan diproses oleh worker thread yang berbeda.
+
+# Commit Bonus Reflection Notes
+
+Membuat fungsi build sebagai pengganti new cukup sederhana, sesuai dengan instruksi dari soal, ketika size=0, maka kita anggap error tersebut tidak recoverable (maka thread pool gagal dibuat). Sehingga kita dapat mengcopy isi dari fungsi new ke fungsi build, kemudian mengganti line assert size!=0 menjadi if statement, dimana jika size=0, kita akan mengembalikan Err dan mengwrap return type ketika berhasil dengan Ok(). Dengan cara ini, kita dapat menangani error dengan lebih baik, karena kita memberikan informasi yang jelas tentang apa yang salah (dengan PoolCreationError) dan memungkinkan caller untuk menangani error tersebut dengan cara yang sesuai.

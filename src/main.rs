@@ -1,16 +1,15 @@
 use std::{
-    fs,
-    io::{BufReader, prelude::*},
-    net::{TcpListener, TcpStream},
-    thread,
-    time::Duration,
+    fs, io::{BufReader, prelude::*}, net::{TcpListener, TcpStream}, process, thread, time::Duration
 };
 
 use hello::ThreadPool;
 
 fn main() {
     let listener = TcpListener::bind("127.0.0.1:7878").unwrap();
-    let pool = ThreadPool::new(4);
+    let pool = ThreadPool::build(4).unwrap_or_else(|_err| {
+        eprintln!("Problem creating the thread pool: size must not be 0.");
+        process::exit(1);
+    });
 
     for stream in listener.incoming() {
         let stream = stream.unwrap();
